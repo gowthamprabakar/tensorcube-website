@@ -1,0 +1,228 @@
+/* The home page only, on top of site.css. Everything stands in the flow first; further down the film stays under the top
+   bar where a small window has room, and at the end come the chapters that hold still on a wide one. */
+
+/* ---------- the film, with the hero and the two cards over it ---------- */
+.film-group { position: relative; display: flex; flex-direction: column; padding: 0 var(--pad); }
+.film-group :is(.ch, .pin, .stage), .film-rail { display: contents; }
+.hero-text { order: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding-top: 40px; }
+.film { order: 2; position: relative; z-index: 2; height: min(60vw, 44vh); margin: 28px calc(-1 * var(--pad)) 0; overflow: hidden; pointer-events: none; background: var(--ground); -webkit-mask: linear-gradient(black 78%, transparent 92%); mask: linear-gradient(black 78%, transparent 92%); }
+.film-box { position: absolute; inset: 0; }
+.film :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film::after { content: ""; position: absolute; inset: 0 0 auto; height: 14%; background: linear-gradient(var(--ground), transparent); }
+.film video { opacity: 0; }
+.film video.on { opacity: 1; }
+.cube-names { order: 3; justify-content: center; padding: 28px 0; }
+.ch-two .cards { order: 4; padding-bottom: 40px; }
+.hero-text .small { max-width: 560px; font-size: 16px; color: var(--ink2); }
+.ch-two .card3 .h3 { font-size: 24px; }
+.cue { display: none; }
+
+/* ---------- sections 3 to 18, in the flow ---------- */
+@property --x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --y { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --s { syntax: "<number>"; inherits: true; initial-value: 12; }
+:is(.ch-parts, .ch-record, .ch-charge) .stage { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+:is(.ch-parts, .ch-record, .ch-charge) .stage > :is(.h2, .line, .btns) { max-width: 760px; }
+
+/* three steps: the drawn cards stand before the glass, their words under them */
+.three { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 24px; width: 100%; margin-top: 10px; padding-top: 124px; text-align: left; }
+.three > .glass { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 480px; object-fit: cover; object-position: 50% 12%; }
+.three :is(figure, .frame) { display: contents; }
+.three figcaption { grid-column: 1 / -1; order: 9; margin: 0; }
+.three .pn { max-width: none; }
+:is(.three, .steps) .pn .btn { padding: 0 11px; }
+.step-text { padding: 0 18px; }
+.step-text p { margin-top: 10px; font-size: 16px; }
+.step-no { margin-right: 6px; color: var(--green); }
+
+/* the eight parts: the list of names shows only beside the cube on a wide screen */
+.part-list { display: none; }
+.lit { position: relative; width: 100%; max-width: 560px; }
+.lit > .glass { width: 100%; }
+.parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; width: 100%; text-align: left; }
+.part { display: flex; flex-direction: column; min-width: 0; }
+.part .num { display: none; }
+.part > .card3 { flex: 1; padding: 22px; }
+
+/* two bullets under the lines of light */
+.two-col > ul:only-child { grid-column: 1 / -1; grid-template-columns: inherit; gap: inherit; }
+
+.engine > .cards { margin-top: 44px; }
+.engine > .btns { justify-content: center; margin-top: 30px; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; max-width: 1120px; text-align: left; }
+
+/* the record, laid out step by step */
+.ch-pic { position: relative; width: 100%; }
+.ch-pic .frame { padding: 0; background: none; border: 0; box-shadow: none; }
+.trail { position: relative; width: min(100%, 620px); margin: -12% auto 0; overflow: hidden; text-align: left; background: var(--white); border: var(--hair); border-radius: 16px; box-shadow: var(--lift); }
+.trail li { display: grid; grid-template-columns: 50px 76px minmax(0, 1fr); align-items: baseline; padding: 11px 18px; font-size: 14px; line-height: 1.45; }
+.trail li + li { border-top: var(--hair); }
+.trail b { font-weight: 700; color: var(--ink); }
+.foot { display: grid; gap: 20px; width: 100%; max-width: 760px; text-align: left; }
+
+/* in charge: go, wait, stop */
+.ch-charge .lit { max-width: none; }
+.ch-charge figure { position: relative; width: min(100%, 420px); margin: -10% auto 0; }
+.lights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; width: 100%; text-align: left; }
+.lights li { position: relative; min-height: 46px; padding-left: 62px; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.lights li::before { content: ""; position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%; }
+.lights .go::before { background: var(--green); }
+.lights .wait::before { background: var(--amber); }
+.lights .stop::before { background: var(--red); }
+.lights li::after { content: ""; position: absolute; left: 19px; top: 13px; width: 8px; height: 15px; border: solid var(--white); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.lights .wait::after { left: 17px; top: 15px; width: 12px; height: 16px; border-width: 0 4px; transform: none; }
+.lights .stop::after { left: 16px; top: 16px; width: 14px; height: 14px; background: var(--white); border: 0; transform: none; }
+
+/* where it works: three rows */
+.group { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 18px 40px; width: 100%; padding-top: 34px; text-align: left; border-top: var(--hair); }
+.group > .h3 { font-size: 25px; font-weight: 800; }
+.group > .cards { grid-column: 2; grid-row: 1 / span 2; gap: 14px; }
+.group > .btns { align-items: start; align-content: start; }
+.group .card3 { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 8px 12px; padding: 20px; }
+.group .card3 .h3 { grid-area: 1 / 1; font-size: 17px; }
+.group .card3 p { grid-column: 1 / -1; font-size: 14.5px; }
+.group .tag { grid-area: 1 / 2; }
+
+@media (max-width: 1199px) {   /* beside their name the cards get too narrow for their titles */
+  .group { grid-template-columns: minmax(0, 1fr); }
+  .group > .cards { grid-area: auto; }
+}
+@media (max-width: 1023px) {
+  .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* each card beside its own words, under the glass */
+  .three { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 30px 32px; padding-top: 34vw; }
+  .three > .glass { height: 48vw; }
+  .three .pn:nth-child(1) { order: 1; } .step-text:nth-of-type(1) { order: 2; }
+  .three .pn:nth-child(2) { order: 3; } .step-text:nth-of-type(2) { order: 4; }
+  .three .pn:nth-child(3) { order: 5; } .step-text:nth-of-type(3) { order: 6; }
+}
+@media (max-width: 760px) {
+  .three, .two-col, .lights { grid-template-columns: minmax(0, 1fr); }
+  /* the three drawings come again, larger, in the sections that follow */
+  .three :is(.pn, figcaption) { display: none; }
+  .three { gap: 18px; padding-top: 60vw; }
+  .three > .glass { height: 60vw; }
+  .step-text { padding: 0 4px 20px; }
+  /* the first three of each list, which hold every desk that has run; the button under them leads to the rest */
+  .group .card3:nth-child(n + 4) { display: none; }
+  .parts { gap: 12px; }
+  .part > .card3 { padding: 16px; gap: 6px; border-radius: 14px; }
+  .part .h3 { font-size: 17px; }
+  .part .card3 p { font-size: 14px; }
+  .ch-pic .glass { height: 56vw; object-fit: cover; }
+}
+
+@media (max-width: 1023px) and (min-height: 540px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .film { position: sticky; top: var(--bar); }
+  .film-group a { scroll-margin-top: calc(var(--bar) + min(60vw, 44vh) + 16px); }
+}
+
+/* ---------- the home film on a wide screen: beside the words, or pinned where there is room, motion and a script ---------- */
+@media (min-width: 1024px) {
+  .film-group { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; column-gap: 60px; max-width: 1440px; margin: 0 auto; }
+  .film { height: auto; margin: 0; aspect-ratio: 16 / 9; background: none; border-radius: 24px; }
+  .film::after { display: none; }
+  .cube-names, .ch-two .cards { grid-column: 1 / -1; }
+}
+@keyframes leave { to { opacity: 0; transform: translateY(-30px); pointer-events: none; } }
+@media (min-width: 1024px) and (min-height: 620px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* everything is placed on a 1440 by 900 sheet; --u is one unit of it, and the sheet is as large as fits */
+  main { --u: min(100vw / 1440, 100vh / 900); }
+  .film-group { display: block; max-width: none; margin-top: calc(-1 * var(--bar)); padding: 0; }
+  .film-rail { position: absolute; inset: 0; display: block; pointer-events: none; }
+  .film {
+    /* the soft edge: at left it moves right with --drift, set by home.mjs, as the cube comes nearer to the words */
+    --side: linear-gradient(90deg, transparent calc(50% + (-274 + 88 * var(--drift, 0)) * var(--u)), black calc(50% + (-86 + 144 * var(--drift, 0)) * var(--u)), black calc(50% + 720 * var(--u)), transparent calc(50% + 775 * var(--u)));
+    --ends: linear-gradient(transparent calc(50% - 330 * var(--u)), black calc(50% - 257 * var(--u)), black calc(50% + 166 * var(--u)), transparent calc(50% + 243 * var(--u)));
+    position: sticky;
+    top: 0;
+    z-index: 0;
+    height: 100vh;
+    aspect-ratio: auto;
+    border-radius: 0;
+    -webkit-mask: var(--side), var(--ends);
+    -webkit-mask-composite: source-in;
+    mask: var(--side) intersect, var(--ends);
+  }
+  .film-box { inset: auto; left: calc(50% - 329 * var(--u)); top: calc(50% - 332 * var(--u)); width: calc(1106 * var(--u)); height: calc(622 * var(--u)); }
+  :is(.film-group, .steps) .ch { position: relative; z-index: 1; display: block; max-width: none; padding: 0; view-timeline: --ch; }
+  .film-group .ch-hero { height: 220vh; }
+  .film-group .ch-two { height: 150vh; }
+  :is(.film-group, .steps) .pin { position: sticky; top: 0; display: block; height: 100vh; overflow: hidden; overflow: clip; }
+  :is(.film-group, .steps) .stage { position: absolute; left: calc(50% - 720 * var(--u)); top: calc(50% - 450 * var(--u)); display: block; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); }
+  .hero-text { position: absolute; left: calc(64 * var(--u)); top: calc(50% + 24 * var(--u)); width: calc(590 * var(--u)); gap: calc(26 * var(--u)); padding: 0; translate: 0 -50%; }
+  .hero-text .h1 { font-size: calc(64 * var(--u)); }
+  .hero-text .sub { font-size: max(16px, 20 * var(--u)); }
+  .hero-text .small { max-width: calc(540 * var(--u)); font-size: max(15px, 17 * var(--u)); }
+  .cube-names { position: absolute; right: max(18px, 28 * var(--u)); top: calc(292 * var(--u)); flex-direction: column; gap: calc(3 * var(--u)); padding: 0 0 0 calc(20 * var(--u)); border-left: 1px solid var(--edge); }
+  .cube-names .chip { padding: calc(5 * var(--u)) 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink2); background: none; border: 0; }
+  .cube-names .chip:hover { color: var(--green-hero); }
+  .cue { position: absolute; left: 0; right: 0; top: calc(806 * var(--u)); display: grid; justify-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); }
+  .cue::before { content: ""; width: 13px; height: 21px; border: 1.3px solid var(--mute); border-radius: 7px; background: radial-gradient(circle at 50% 6px, var(--mute) 1.5px, transparent 2px); }
+  @supports not (animation-timeline: view()) { .cue { left: calc(64 * var(--u)); right: auto; } }   /* where it cannot fade, clear of the cube */
+  .ch-two .cards { position: absolute; left: calc(64 * var(--u)); top: calc(50% + 24 * var(--u)); grid-template-columns: minmax(0, 1fr); gap: calc(20 * var(--u)); width: calc(444 * var(--u)); padding: 0; translate: 0 -50%; }
+  @supports (animation-timeline: view()) {
+    .hero-text, .cube-names, .cue { animation: leave linear forwards; animation-timeline: --ch; animation-range: contain 78% contain 98%; }
+    .hero-text:has(:focus-visible), .cube-names:has(:focus-visible) { animation: none; }
+  }
+
+  /* the chapters with steps: only once steps.mjs runs, which puts .steps on the page */
+  .steps .ch-parts { height: 360vh; }
+  .steps .ch-record { height: 170vh; }
+  .steps .ch-charge { height: 200vh; }
+  .steps .stage .h2 { max-width: none; font-size: calc(46 * var(--u)); }
+  .steps .lit { transition: --x .6s var(--ease), --y .6s var(--ease), --s .6s var(--ease); container-type: inline-size; }
+  .steps .lit::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(circle at var(--x) var(--y), transparent calc(var(--s) * .55cqw), rgba(238, 241, 244, .62) calc(var(--s) * 1.3cqw)); }
+  .steps .lit::after { content: ""; position: absolute; z-index: 1; left: var(--x); top: var(--y); width: calc(var(--s) * 1cqw); aspect-ratio: 1; translate: -50% -50%; border: 2px solid var(--ring, var(--green)); border-radius: 16%; box-shadow: 0 0 0 calc(6 * var(--u)) rgba(255, 255, 255, .4), 0 0 calc(50 * var(--u)) rgba(76, 211, 122, .5); transition: border-color .4s; }
+
+  .steps .ch-parts .h2 { position: absolute; left: 0; right: 0; top: calc(124 * var(--u)); }
+  .steps .part-list { position: absolute; left: calc(64 * var(--u)); top: calc(228 * var(--u)); display: grid; width: calc(236 * var(--u)); }
+  .steps .part-list::before { content: ""; position: absolute; left: calc(22 * var(--u)); top: calc(32 * var(--u)); bottom: calc(32 * var(--u)); width: 1px; background: var(--edge); }
+  .steps .part-list a { position: relative; display: flex; align-items: center; height: calc(64 * var(--u)); padding-left: calc(48 * var(--u)); font-size: max(14px, 18 * var(--u)); font-weight: 600; text-align: left; text-decoration: none; color: var(--soft); border-radius: 14px; transition: background-color .35s, color .35s, box-shadow .35s; }
+  .steps .part-list a::before { content: ""; position: absolute; left: calc(22 * var(--u) - 5px); width: 11px; height: 11px; border-radius: 50%; background: var(--ground); box-shadow: inset 0 0 0 1.5px var(--mute); transition: background-color .35s, box-shadow .35s; }
+  .steps .part-list a:hover { color: var(--green-hero); }
+  .steps .part-list .was::before { background: var(--green); box-shadow: none; }
+  .steps .part-list .on { color: var(--ink); background: var(--white); box-shadow: var(--lift); }
+  .steps .part-list .on::before { background: var(--green); box-shadow: 0 0 0 5px rgba(76, 211, 122, .28); }
+  .steps .ch-parts .lit { position: absolute; left: calc(338 * var(--u)); top: calc(206 * var(--u)); width: calc(640 * var(--u)); max-width: none; }
+  .steps .parts { position: absolute; left: calc(1016 * var(--u)); top: calc(288 * var(--u)); display: block; width: calc(360 * var(--u)); }
+  .steps .part { position: absolute; inset: 0 0 auto; opacity: 0; translate: 0 calc(26 * var(--u)); pointer-events: none; transition: opacity .35s, translate .5s var(--ease); }
+  .steps .part.was { translate: 0 calc(-26 * var(--u)); }
+  .steps .part.on { opacity: 1; translate: none; pointer-events: auto; }
+  .steps .part .num { display: block; margin: 0 0 14px 4px; }
+  .steps .part > .card3 { gap: calc(16 * var(--u)); min-height: calc(280 * var(--u)); padding: calc(34 * var(--u)); }
+  .steps .part .h3 { font-size: calc(34 * var(--u)); font-weight: 800; }
+  .steps .part .card3 p { font-size: max(15px, 18 * var(--u)); }
+
+  .steps :is(.ch-record, .ch-charge) .stage { display: flex; justify-content: center; gap: calc(18 * var(--u)); padding: max(84px, 92 * var(--u)) calc(64 * var(--u)) calc(24 * var(--u)); }
+  .steps :is(.ch-record, .ch-charge) figcaption { align-self: center; width: fit-content; margin: calc(10 * var(--u)) auto 0; padding: 2px 14px; background: rgba(255, 255, 255, .9); border-radius: 99px; }
+  /* the words keep their height; on a low window the picture gives way */
+  .steps .ch-pic { flex: 0 1 calc(var(--tall) * var(--u)); min-height: 0; }
+  .steps .ch-record { --tall: 300; }
+  .steps .ch-charge { --tall: 424; }
+  .steps .ch-charge .stage { top: 0; height: 100vh; }
+  .steps .ch-charge .ch-pic { flex-basis: max(var(--tall) * var(--u), 320px); }
+  .steps .ch-charge .lit { height: 100%; width: auto; aspect-ratio: 1920 / 620; margin: 0 auto; }
+  .steps .ch-record figure { position: absolute; inset: calc(40 * var(--u)) calc(30 * var(--u)) calc(4 * var(--u)); display: flex; flex-direction: column; }
+  .steps .ch-record .frame { flex: 1; display: grid; }
+  .steps .ch-record .glass { width: 100%; height: 100%; object-fit: cover; }
+  .steps .trail { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(14 * var(--u)); width: auto; margin: 0; overflow: visible; background: none; border: 0; box-shadow: none; }
+  .steps .trail li { display: flex; flex-direction: column; align-items: flex-start; gap: calc(8 * var(--u)); padding: calc(24 * var(--u)) calc(20 * var(--u)); font-size: max(14px, 17 * var(--u)); color: var(--ink2); background: rgba(255, 255, 255, .58); border: 1px solid var(--white); border-radius: 16px; -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); transition: background-color .4s, box-shadow .4s, translate .5s var(--ease); }
+  .steps .trail li > b { font-size: calc(26 * var(--u)); font-weight: 800; }
+  .steps .trail :is(.was, .on) { background: var(--white); }
+  .steps .trail .on { translate: 0 calc(-14 * var(--u)); box-shadow: 0 0 0 2px var(--green), 0 calc(24 * var(--u)) calc(50 * var(--u)) rgba(46, 143, 85, .28); }
+  .steps .ch-record .foot { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: calc(48 * var(--u)); max-width: calc(1240 * var(--u)); }
+
+  .steps .ch-charge:has(.wait.on) { --ring: var(--amber); }
+  .steps .ch-charge:has(.stop.on) { --ring: var(--red); }
+  .steps .ch-charge figure { position: absolute; z-index: 2; left: calc(70 * var(--u)); top: 50%; width: calc(400 * var(--u)); min-width: 340px; margin: 0; translate: 0 -50%; }
+  .steps .lights { gap: calc(36 * var(--u)); }
+  .steps .lights li { opacity: .7; transition: opacity .4s; }
+  .steps .lights li:not(.on)::before { background: var(--mute); }
+  .steps .lights .on { opacity: 1; }
+
+  /* a low window: the small line over the headline goes, so nothing slides under the top bar */
+  @media (max-height: 719px) {
+    .steps :is(.ch-record, .ch-charge) .eyebrow { display: none; }
+  }
+}

@@ -1,0 +1,8 @@
+/* One variable file holds every weight. From Google Fonts, under the open licence beside it (fonts/OFL.txt). */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}

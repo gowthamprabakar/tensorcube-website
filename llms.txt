@@ -1,0 +1,42 @@
+# tensorCube
+
+tensorCube is the enterprise AI agent platform with its own engine. It puts our agents, and any you already have, to work on your goals, on your servers.
+
+## Product
+
+- [Autonomous work that finishes. Now for the whole company.](https://tensorcube.si/): tensorCube is the enterprise AI agent platform with its own engine. It puts our agents, and any you already have, to work on your goals, on your servers.
+- [One place to command every agent.](https://tensorcube.si/product/): tensorCube is the control plane that commands the work and the engine that does it. Installed inside your organisation.
+- [An engine that owns the loop.](https://tensorcube.si/engine/): tensorCube's engine keeps every step of a job, stops at the cap you set and resumes after a crash. Memory, a second look and a brake outside the loop.
+- [A hundred thousand workers. One engine that owns the loop.](https://tensorcube.si/scale/): Built for 100,000 workers per installation. On our test bench one Mac held 100,000 agent processes. What a hundred agents need that ten do not.
+- [Our agents first. Every other maker welcome.](https://tensorcube.si/agents/): One workforce, many makers. Our agents run on our own engine, and the ones you already use join the same chart, the same task list and the same record.
+- [Give your agent its own computer.](https://tensorcube.si/sandboxes/): A sandbox is a computer made for one task: a folder, a command line and, where the work needs it, a screen with a browser.
+- [Every task can answer why.](https://tensorcube.si/goals/): A goal at the top. Projects under it. Tasks under those. Give a task its goal, and its page shows why it spends your money.
+- [You hold the leash.](https://tensorcube.si/approvals/): Autonomy is something you grant, step by step. The risky step waits for your yes. Say it once, or make it a rule.
+- [Your company runs on a schedule. So do your agents.](https://tensorcube.si/automation/): A heartbeat wakes an agent at the hour you set, with the tools you granted and the approvals you require. Nobody has to be watching.
+- [Every cent has a name.](https://tensorcube.si/cost-control/): A budget for the company. A budget for every agent. A cap for every run. You set them before the work starts, and you see them in cents.
+- [Press rewind on any job.](https://tensorcube.si/record/): Every message, tool call, approval and cent, kept per run, on your servers. A month later you can still read why an agent did what it did.
+- [Inside the tools you already run.](https://tensorcube.si/connections/): One gateway stands between your agents and your apps. It opens the doors you choose and no others.
+- [Bring your toughest security reviewer.](https://tensorcube.si/security/): Where your data lives, what leaves the building, who says yes. Check it line by line.
+
+## Departments
+
+- [One desk at a time.](https://tensorcube.si/departments/): A desk is one agent, one role, one process, run every day. Three are proven from start to finish. The next one is yours: we set it up and test it with you.
+- [Any industry. One desk at a time.](https://tensorcube.si/industries/): The engine is the same in every industry. The desk is made for yours. Three desks are proven, all on manufacturing and engineering work.
+- [One process. Run every day. On the record every time.](https://tensorcube.si/use-cases/): One desk, one job, a cost cap you set. The amounts shown are what the AI model costs, paid with your own key.
+- [A mailbox, a rule, a checked reply.](https://tensorcube.si/departments/sales/): The sales desk reads new enquiries every 15 minutes on working days, checks them, drafts the reply, and waits for your yes before the draft is saved.
+- [Your data, checked. While you sleep.](https://tensorcube.si/departments/operations/): The operations desk opens its sources while you sleep, compares them with your sheet, writes what changed and logs the night.
+- [It found the planted error.](https://tensorcube.si/departments/engineering/): A verifier that reads a calculation, checks it against the standard you name, and reports what is wrong.
+
+## Guides and reference
+
+- [Why AI agents don't finish, and what an engine does about it.](https://tensorcube.si/guides/why-ai-agents-dont-finish/): A guide for the person who has run an agent on a real job and watched it stop short. Three failures, one cause, and the mechanisms that remove each.
+- [Glossary](https://tensorcube.si/glossary/): The words around AI agents, defined once: engine, grant, verifier, cost cap, hand-over turn, journal, heartbeat, approval gate and more.
+- [FAQ](https://tensorcube.si/faq/): Where your data lives, which models run, how "done" is decided, what stops the spending, and what a security reviewer will find.
+- [Changelog](https://tensorcube.si/changelog/): What changed in tensorCube, with dates: desktops, company knowledge, cost caps, worker roles, sandboxes.
+
+## Company
+
+- [Join the waiting list.](https://tensorcube.si/waiting-list/): We take companies in one at a time and set each one up with you. Leave your details and we will email you when your turn comes.
+- [An engineer's rule.](https://tensorcube.si/about/): We build what a company needs to put AI agents to work. Where it goes: every job has an agent, and every agent has a boss.
+- [Privacy.](https://tensorcube.si/privacy/): What we keep when you join the waiting list, who keeps it for us, and how to see, correct or delete it.
+- [Contact.](https://tensorcube.si/contact/): Write to support@tensorcube.si or join the waiting list. tensorCube is made by Prabakaran Nagarajan, Chennai, India.
