@@ -323,7 +323,7 @@ main .play-stop { color: var(--ink); background: var(--ground); border-color: va
 .phone { justify-self: center; align-self: end; width: min(100%, 340px); overflow: hidden; margin-top: 48px; padding: 12px 12px 0; background: #050B08; border: 1px solid rgba(255, 255, 255, .24); border-bottom: 0; border-radius: 40px 40px 0 0; box-shadow: 0 0 80px rgba(76, 211, 122, .3); }
 .phone img { width: 100%; border-radius: 28px 28px 0 0; }
 
-.is-held :is(.drop, .runner, .dial-hand), .is-held .tick-on::before { animation-play-state: paused; }
+:is(.is-held, .is-away) :is(.drop, .runner, .dial-hand), :is(.is-held, .is-away) .tick-on::before { animation-play-state: paused; }
 
 /* ---------- smaller screens ---------- */
 @media (min-width: 1024px) and (max-width: 1240px) {

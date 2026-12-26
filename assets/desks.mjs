@@ -31,6 +31,7 @@ function night(root) {
     if (seen && !held) timer = setInterval(() => { step = (step + 1) % last; show(); }, 750);
   };
   if (!still()) show();
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-live')));   // the start is there at once, what follows is animated
   onHold(run);
   new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; run(held); }, { threshold: 0.2 }).observe(root);
 }

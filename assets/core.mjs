@@ -37,3 +37,11 @@ export function frameTime(t, fps, duration) {
   const last = Math.round(duration * fps) - 1;
   return (Math.min(last, Math.max(0, Math.floor(t * fps))) + 0.5) / fps;
 }
+
+/* How far a film may go on what has arrived: a step past the edge would drop the download and stand still for a new one.
+   ranges are the pieces that are there, [from, to] in seconds; at is where the film stands. */
+export function reachable(goal, at, ranges) {
+  const piece = ranges.find(([from, to]) => at >= from - 0.1 && at <= to + 0.1);
+  const there = ranges.some(([from, to]) => goal >= from && goal <= to - 0.15);
+  return there || !piece || goal < piece[1] - 0.15 ? goal : Math.max(at, piece[1] - 0.15);
+}

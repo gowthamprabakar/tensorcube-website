@@ -66,6 +66,9 @@ export function start(root) {
 }
 
 if (typeof document !== 'undefined') {
+  // what moves without end rests while its section is off the screen: the browser draws it all the same
+  const away = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => target.classList.toggle('is-away', !isIntersecting)));
+  document.querySelectorAll('main section').forEach((section) => away.observe(section));
   document.querySelectorAll('.play').forEach(start);
   document.querySelectorAll('.play-stop').forEach((button) => { button.hidden = false; button.addEventListener('click', () => hold(!held)); });
   hold(matchMedia('(prefers-reduced-motion: reduce)').matches);

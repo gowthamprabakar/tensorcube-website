@@ -43,13 +43,15 @@
 .reach-words .line { max-width: 640px; }
 .reach-words .btns { justify-content: center; }
 .reach { position: relative; margin-top: 14px; padding-top: 388px; }
-.wires { position: absolute; top: 0; left: 0; width: 100%; height: 388px; fill: none; }
+.wires { position: absolute; top: 0; left: 0; width: 100%; height: 388px; fill: none; will-change: transform; }
 .wires path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
 .wire { stroke: #C3CDD3; stroke-width: 1.5px; }
-.light { stroke: var(--glow); stroke-width: 4px; stroke-dasharray: 9 200; stroke-dashoffset: 9; filter: drop-shadow(0 0 5px var(--glow)); animation: light 7.2s linear calc(1.2s * var(--i) + 1.4s) infinite; }
+.light { stroke: var(--glow); stroke-width: 4px; stroke-dasharray: 9 200; stroke-dashoffset: 9; animation: light 7.2s linear calc(1.2s * var(--i) + 1.4s) infinite; }
+.halo { stroke-width: 13px; opacity: .26; }
 @keyframes light { 0% { stroke-dashoffset: 9; } 19%, 100% { stroke-dashoffset: -101; } }
 .reach-cube { position: absolute; top: 0; left: 50%; width: auto; height: 388px; transform: translateX(-50%); -webkit-mask-image: radial-gradient(closest-side, black 74%, transparent); mask-image: radial-gradient(closest-side, black 74%, transparent); }
-.door { position: absolute; display: flex; align-items: center; gap: 13px; width: 208px; padding: 13px 15px; background: var(--white); border: var(--hair); border-radius: 14px; box-shadow: var(--lift); transform: translateY(-50%); animation: door 7.2s ease-out calc(1.2s * var(--i) + 1.4s) infinite; }
+.door { position: absolute; display: flex; align-items: center; gap: 13px; width: 208px; padding: 13px 15px; background: var(--white); border: var(--hair); border-radius: 14px; box-shadow: var(--lift); transform: translateY(-50%); }
+.door::after { content: ""; position: absolute; inset: -1px; border: 1px solid var(--green); border-radius: 14px; box-shadow: 0 0 0 5px rgba(76, 211, 122, .22); opacity: 0; animation: door 7.2s ease-out calc(1.2s * var(--i) + 1.4s) infinite; }
 .door img { flex: none; width: 34px; height: 34px; object-fit: contain; }
 .door p { font-size: 13.5px; line-height: 1.35; }
 .door p:first-child { font-size: 15.5px; font-weight: 700; color: var(--ink); }
@@ -60,10 +62,10 @@
 .door:nth-child(3n) { top: 332px; }
 .door:nth-child(2) { right: 84.2%; }
 .door:nth-child(5) { left: 84.2%; }
-@keyframes door { 0%, 17%, 40%, 100% { border-color: var(--line); box-shadow: var(--lift); } 21% { border-color: var(--green); box-shadow: 0 0 0 5px rgba(76, 211, 122, .22), var(--lift); } }
+@keyframes door { 0%, 17%, 40%, 100% { opacity: 0; } 21% { opacity: 1; } }
 .reach-big { font-size: 19px; text-align: center; }
 .reach .play-stop { position: absolute; right: 0; bottom: 0; }
-.is-held :is(.light, .door, .looks i), .is-held .lane::after { animation-play-state: paused; }
+:is(.is-held, .is-away) :is(.light, .looks i), :is(.is-held, .is-away) .door::after, :is(.is-held, .is-away) .lane::after { animation-play-state: paused; }
 .reach-big strong { margin-right: 6px; font-size: 54px; font-weight: 800; line-height: 1; letter-spacing: -.035em; vertical-align: -6px; color: var(--green-hero); }
 
 /* ---------- connections: the list ---------- */
@@ -227,7 +229,7 @@
   .reach .play-stop { top: 18px; bottom: auto; }
   .reach-big { order: 1; margin: -4px 0 22px; }
   .doors { order: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .door:nth-child(n) { position: static; width: auto; transform: none; }
+  .door:nth-child(n) { position: relative; inset: auto; width: auto; transform: none; }
 }
 @media (max-width: 640px) {
   .play, .night-in { border-radius: 22px; }

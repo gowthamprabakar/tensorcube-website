@@ -82,7 +82,7 @@ main .life-foot figcaption, .seat-fig figcaption, .handed figcaption, .snare-pag
 .mouse b { margin: 20px 0 0 -4px; padding: 5px 10px; font-size: 13px; line-height: 1.2; white-space: nowrap; color: var(--btn); background: var(--glow); border-radius: 3px 10px 10px; }
 .mouse-agent { left: 62%; top: 58%; animation: seat-work 11s ease-in-out infinite; transition: opacity .3s, filter .3s; }
 .is-taken .mouse-agent { opacity: .55; filter: grayscale(1); animation-play-state: paused; }
-.is-looking .mouse-agent, .is-held .mouse-agent { animation-play-state: paused; }
+.is-looking .mouse-agent, :is(.is-held, .is-away) .mouse-agent { animation-play-state: paused; }
 .mouse-you { opacity: 0; transition: opacity .2s; }
 .is-taken .mouse-you { opacity: 1; }
 .mouse-you svg { fill: var(--white); }

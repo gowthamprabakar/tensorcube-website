@@ -124,7 +124,8 @@
   .film::after { display: none; }
   .cube-names, .ch-two .cards { grid-column: 1 / -1; }
 }
-@keyframes leave { to { opacity: 0; transform: translateY(-30px); pointer-events: none; } }
+@keyframes leave { to { opacity: 0; transform: translateY(-30px); } }
+@keyframes off { to { pointer-events: none; } }
 @media (min-width: 1024px) and (min-height: 620px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   /* everything is placed on a 1440 by 900 sheet; --u is one unit of it, and the sheet is as large as fits */
   main { --u: min(100vw / 1440, 100vh / 900); }
@@ -162,7 +163,7 @@
   @supports not (animation-timeline: view()) { .cue { left: calc(64 * var(--u)); right: auto; } }   /* where it cannot fade, clear of the cube */
   .ch-two .cards { position: absolute; left: calc(64 * var(--u)); top: calc(50% + 24 * var(--u)); grid-template-columns: minmax(0, 1fr); gap: calc(20 * var(--u)); width: calc(444 * var(--u)); padding: 0; translate: 0 -50%; }
   @supports (animation-timeline: view()) {
-    .hero-text, .cube-names, .cue { animation: leave linear forwards; animation-timeline: --ch; animation-range: contain 78% contain 98%; }
+    .hero-text, .cube-names, .cue { animation: leave linear forwards, off linear forwards; animation-timeline: --ch; animation-range: contain 78% contain 98%; }
     .hero-text:has(:focus-visible), .cube-names:has(:focus-visible) { animation: none; }
   }
 
