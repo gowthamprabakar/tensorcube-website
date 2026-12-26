@@ -282,9 +282,10 @@ main > .drawing { position: relative; display: grid; grid-template-columns: minm
 .zones i::before { content: counter(zone, upper-alpha); }
 .zones i + i { border-left: 1px solid var(--ink); }
 .drawing-words { display: grid; align-content: center; gap: 24px; padding-bottom: 60px; font-size: 20px; line-height: 1.6; }
-.drawing-words p + p { font-size: 25px; font-weight: 600; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
 .drawing figure { display: grid; align-content: end; }
 .drawing img { width: 100%; }
+.drawing .builder { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 22px; align-items: start; }
+.drawing .builder img { height: auto; margin-top: 6px; background: #E3EAEC; border: 2px solid var(--ink); }
 .title-block { display: grid; grid-template-columns: 1fr 1fr; background: var(--white); border: solid var(--ink); border-width: 2px 0 0 2px; }
 .title-block p { padding: 10px 18px 14px; }
 .title-block p + p { border-left: 2px solid var(--ink); }
@@ -395,6 +396,6 @@ main > .at-rest { display: flex; flex-direction: column-reverse; max-width: none
   .field-note { left: 12px; right: 12px; }
   .throttle { padding: 18px 22px; } .throttle p { font-size: 20px; } .throttle .how-many { font-size: 58px; }
   .trouble { margin-bottom: 18px; } .swarm { width: min(100%, 250px); margin: 0 auto; }
-  .drawing-words { font-size: 18px; } .drawing-words p + p { font-size: 21px; }
+  .drawing-words { font-size: 18px; } .drawing .builder { display: block; } .drawing .builder img { float: left; width: 64px; margin: 6px 16px 6px 0; }
   .field textarea { font-size: 19px; padding: 14px 16px; }
 }

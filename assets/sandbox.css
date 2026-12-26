@@ -48,8 +48,8 @@ main .life-foot figcaption, .seat-fig figcaption, .handed figcaption, .snare-pag
 .snare-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 40px clamp(32px, 5vw, 84px); padding: clamp(24px, 4.4vw, 64px); background: var(--white); border: var(--hair); border-radius: 28px; box-shadow: var(--lift); }
 .snare-page { display: grid; gap: 13px; justify-items: start; font: 400 clamp(16px, 1.5vw, 20px)/1.35 Verdana, "DejaVu Sans", Geneva, sans-serif; color: #111; }
 .snare-title { font-size: 1.7em; font-weight: 700; }
-.snare-line { font-size: .84em; line-height: 1.75; color: var(--white); }
-.snare-line span { padding: 4px 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(var(--btn), var(--btn)) no-repeat 0 0 / 100% 100%; border-radius: 4px; }
+.snare-line picture { display: block; width: fit-content; padding: 4px 8px; background: linear-gradient(var(--btn), var(--btn)) no-repeat 0 0 / 100% 100%; border-radius: 4px; }
+.snare-line img { display: block; width: 560px; max-width: 100%; height: auto; }
 .snare-box { display: inline-block; min-width: 10em; min-height: 1.6em; padding: .1em .4em; vertical-align: middle; border: 1.5px solid #767676; border-radius: 3px; }
 .snare-key { padding: .2em .6em; background: #EFEFEF; border: 1.5px solid #767676; border-radius: 4px; }
 .snare-link { color: #0000EE; text-decoration: underline; }
@@ -164,7 +164,7 @@ main .seat-fig figcaption { margin-top: 14px; text-align: center; }
 .lights-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 20px clamp(32px, 5vw, 84px); }
 
 @supports (animation-timeline: view()) {
-  .snare-line span { animation: snare-sweep linear both; animation-timeline: view(); animation-range: entry 90% cover 46%; }
+  .snare-line picture { animation: snare-sweep linear both; animation-timeline: view(); animation-range: entry 90% cover 46%; }
   .ring { animation: snare-ring linear both; animation-timeline: view(); animation-range: cover 22% cover 34%; }
   .handed-file { animation: handed-drop linear both; animation-timeline: view(); animation-range: entry 40% cover 40%; }
   .handed-said { animation: rise linear both; animation-timeline: view(); animation-range: cover 18% cover 38%; }
@@ -210,6 +210,7 @@ main .seat-fig figcaption { margin-top: 14px; text-align: center; }
   .bounds-room { margin-bottom: 0; }
   .hasnt { grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 16px; padding: 10px 0; }
   .snare-title { font-size: 1.4em; white-space: nowrap; }
+  .snare-line img { width: 290px; }
   .snare-box { min-width: 8em; }
   .handed-pic, .handed figcaption { margin-left: 0; }
   .handed-said { width: 88%; margin-top: -28px; }
