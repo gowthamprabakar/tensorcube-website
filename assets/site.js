@@ -1,5 +1,16 @@
 // Everything here is a comfort: without it the menu still opens by click or key, and every answer is open.
 document.addEventListener("DOMContentLoaded", function () {
+  // The visitor counter comes last: a slow Cloudflare must hold up nothing of ours.
+  // Without spa: false it follows every step inside a page, the waiting-list mail too.
+  var ours = document.querySelector("script[data-counter]");
+  if (ours) addEventListener("load", function () {
+    var script = document.createElement("script");
+    script.type = "module";
+    script.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    script.dataset.cfBeacon = JSON.stringify({ token: ours.dataset.counter, spa: false });
+    document.body.append(script);
+  });
+
   // FAQ fold: every answer is open in the HTML; after load only the first of each list stays open.
   document.querySelectorAll(".faq-list").forEach(function (list) {
     list.querySelectorAll("details.faq").forEach(function (item, i) {
